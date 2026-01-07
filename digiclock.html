@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    .container{
+        position: relative;
+        border: 2px rigid rgb(148, 38, 38);
+        height: 100vh;
+        
+    }
+    #clock{
+        border: 2px solid black;
+        text-align: center;
+    }
+</style>
+<body>
+    <div class="container">
+        <div id="clock">00:00:00</div>
+    </div>
+    <script>
+        function digiclock(){
+            let now = new Date()
+            let hours= now.getHours();
+            m=hours >= 12 ? "PM" : "AM"
+            hours=hours % 12 || 12;
+            hours=hours .toString().padStart(2,0)
+            let mins=now.getMinutes().toString().padStart(2,0);
+            let secs=now.getSeconds().toString().padStart(2,0);
+            let time=`${hours}:${mins}:${secs} ${m}`
+            document.getElementById("clock").textContent=time
+        }
+        digiclock()
+        setInterval(digiclock,1000)
+    </script>
+</body>
+</html>
